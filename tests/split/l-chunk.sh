@@ -159,4 +159,17 @@ set -- out.*
 test "$*" = out.aa || fail=1
 compare in out.aa || fail=1
 
+# Ensure data appended to the input after it was sized is not output.
+if mkfifo fifo.aa fifo.ab; then
+  printf 'one\ntwo\n' > in || framework_failure_
+  (cat fifo.aa > aa && printf 'alpha\nbeta\n' >> in && cat fifo.ab > ab) &
+  timeout 10 split ---io-blksize=1 -n l/2 in fifo. || fail=1
+  wait
+  printf 'one\n' > exp-aa || framework_failure_
+  printf 'two\n' > exp-ab || framework_failure_
+  compare exp-aa aa || fail=1
+  compare exp-ab ab || fail=1
+  rm -f fifo.aa fifo.ab
+fi
+
 Exit $fail
