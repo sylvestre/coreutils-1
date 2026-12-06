@@ -182,6 +182,12 @@ my @Tests =
    ['incre8', '--tabs=1 -t+5', {IN=>"\ta\tb\tc"}, {OUT=>" a    b    c"}],
    ['incre9', '--tab=1,2 -t+5',{IN=>"\ta\tb\tc"}, {OUT=>" a     b    c"}],
 
+   # A zero '+' or '/' sets no tab size: the default or the list applies.
+   ['zero1', '-t+0',    {IN=>"a\tb\tc"},     {OUT=>"a       b       c"}],
+   ['zero2', '-t/0',    {IN=>"a\tb\tc"},     {OUT=>"a       b       c"}],
+   ['zero3', '-t/0,4',  {IN=>"a\tb\tc"},     {OUT=>"a   b   c"}],
+   ['zero4', '-t+0,/4', {IN=>"a\tb\tc"},     {OUT=>"a   b   c"}],
+
 
    # Test errors
    ['e1', '--tabs="a"', {IN=>''}, {OUT=>''}, {EXIT=>1},
