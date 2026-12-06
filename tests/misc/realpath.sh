@@ -79,6 +79,10 @@ this=$(realpath .)
 test "$(realpath ldir2/..)" = "$this/dir1" || fail=1
 test "$(realpath -L ldir2/..)" = "$this" || fail=1
 test "$(realpath -s ldir2)" = "$this/ldir2" || fail=1
+# The last of -s and -L wins.
+test "$(realpath -s -L ldir2)" = "$this/dir1/dir2" || fail=1
+test "$(realpath --no-symlinks --logical ldir2)" = "$this/dir1/dir2" || fail=1
+test "$(realpath -L -s ldir2)" = "$this/ldir2" || fail=1
 
 # relative string handling
 test $(realpath -m --relative-to=prefix prefixed/1) = '../prefixed/1' || fail=1
