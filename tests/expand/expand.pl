@@ -193,6 +193,12 @@ my @Tests =
    ['zero2', '-t/0',    {IN=>"a\tb\tc"},     {OUT=>"a       b       c"}],
    ['zero3', '-t/0,4',  {IN=>"a\tb\tc"},     {OUT=>"a   b   c"}],
    ['zero4', '-t+0,/4', {IN=>"a\tb\tc"},     {OUT=>"a   b   c"}],
+   ['zero5', '-t4,+0',  {IN=>"a\tb\tc"},     {OUT=>"a   b   c"}],
+   ['zero6', '-t2,6,/0', {IN=>"a\tb\tc\td"}, {OUT=>"a b   c d"}],
+   ['zero7', '-t4,+0,8', {IN=>"a\tb\tc\td"},
+    {OUT=>"a   b       c       d"}],
+   ['zero8', '-t4,/0,10', {IN=>"a\tb\tc\td"},
+    {OUT=>"a   b     c         d"}],
 
 
    # Test errors
