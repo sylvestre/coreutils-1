@@ -89,6 +89,7 @@ sub add_z_variants($)
 # Two lines that differ in their first 21 fields only.
 my $l21a = join (' ', 1..21) . " x\n";
 my $in21 = $l21a . join (' ', ('y') x 21) . " x\n";
+my $kin = "a x 1\nb y 1\nc y 1\nd z 2\n";
 
 my @Tests =
 (
@@ -256,6 +257,14 @@ my @Tests =
  ['obs-split-1', '-2 -1', {IN=>$in21}, {OUT=>$l21a}],
  ['obs-split-2', '-f5 -2 -1', {IN=>$in21}, {OUT=>$l21a}],
  ['obs-split-3', '-1 -2', {IN=>$in21}, {OUT=>$in21}],
+ # The last of -f and -N wins, and likewise for -s and +N.
+ ['obs-last-1', '-f 2 -1', {IN=>$kin}, {OUT=>"a x 1\nb y 1\nd z 2\n"}],
+ ['obs-last-2', '--skip-fields=2 -1', {IN=>$kin},
+  {OUT=>"a x 1\nb y 1\nd z 2\n"}],
+ ['obs-last-3', '-1 -f 0 -2', {IN=>$kin}, {OUT=>"a x 1\nd z 2\n"}],
+ ['obs-last-4', '-1 -uf 2', {IN=>$kin}, {OUT=>"d z 2\n"}],
+ ['obs-plus-last-1', '-s 4 +0', {IN=>$kin}, {OUT=>$kin}],
+ ['obs-plus-last-2', '+0 -us4', {IN=>$kin}, {OUT=>"d z 2\n"}],
 );
 
 # Locale related tests
