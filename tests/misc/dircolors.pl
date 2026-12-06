@@ -76,6 +76,10 @@ my @Tests =
       {ERR => "dircolors: f:2: unrecognized keyword 'UNRECOGNIZED'\n"},
       {EXIT => 1}],
 
+     ['missing-file', '-b', 'missing',
+      {ERR => "dircolors: missing: No such file or directory\n"},
+      {EXIT => 1}],
+
      ['print-ls-colors', '--print-ls-colors', {IN => "OWT 40;33\n"},
       {OUT => "\x1B[40;33mtw\t40;33\x1B[0m\n"}],
 
