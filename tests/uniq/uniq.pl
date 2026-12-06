@@ -90,6 +90,7 @@ sub add_z_variants($)
 my $l21a = join (' ', 1..21) . " x\n";
 my $in21 = $l21a . join (' ', ('y') x 21) . " x\n";
 my $kin = "a x 1\nb y 1\nc y 1\nd z 2\n";
+my $gin = "x a\ny a\nz b\nw b\nv c\n";
 
 my @Tests =
 (
@@ -265,6 +266,13 @@ my @Tests =
  ['obs-last-4', '-1 -uf 2', {IN=>$kin}, {OUT=>"d z 2\n"}],
  ['obs-plus-last-1', '-s 4 +0', {IN=>$kin}, {OUT=>$kin}],
  ['obs-plus-last-2', '+0 -us4', {IN=>$kin}, {OUT=>"d z 2\n"}],
+ # Obsolete options are recognized after an optional argument.
+ ['obs-opt-1', '--all-repeated -1', {IN=>$gin},
+  {OUT=>"x a\ny a\nz b\nw b\n"}],
+ ['obs-opt-2', '--group -1', {IN=>$gin},
+  {OUT=>"x a\ny a\n\nz b\nw b\n\nv c\n"}],
+ ['obs-plus-opt-3', '--all-repeated +1', {IN=>$gin},
+  {OUT=>"x a\ny a\nz b\nw b\n"}],
 );
 
 # Locale related tests
