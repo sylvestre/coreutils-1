@@ -85,4 +85,32 @@ for update_option in '--update=none' '--update=none-fail' \
   case "$(cat old)" in old) ;; *) fail=1 ;; esac
 done
 
+# The last of -u and --update=WHEN wins.
+for cp_or_mv in cp mv; do
+  # Copying an older file: -u skips it, --update=all does not.
+  for update_option in '-u --update=all' '-u -u --update=all' \
+   '--update=none -u --update=all'; do
+    test_reset
+    $cp_or_mv $update_option old new || fail=1
+    case "$(cat new)" in old) ;; *) fail=1 ;; esac
+  done
+  for update_option in '--update=all -u' '-u --update=all -u'; do
+    test_reset
+    $cp_or_mv $update_option old new || fail=1
+    case "$(cat new)" in new) ;; *) fail=1 ;; esac
+  done
+  # Copying a newer file: -u overrides an earlier --update=none,
+  # which also makes -b acceptable.
+  for update_option in '--update=none -u' '--update=none-fail -u' \
+   '--update=none -u -u' '--update=none -u -b'; do
+    test_reset
+    rm -f old~ || framework_failure_
+    $cp_or_mv $update_option new old || fail=1
+    case "$(cat old)" in new) ;; *) fail=1 ;; esac
+    case $update_option in
+      *-b) case "$(cat old~)" in old) ;; *) fail=1 ;; esac ;;
+    esac
+  done
+done
+
 Exit $fail
