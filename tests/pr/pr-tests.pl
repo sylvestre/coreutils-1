@@ -533,6 +533,17 @@ push @Tests,
 
 @Tests = triple_test \@Tests;
 
+# Diagnose a file that cannot be opened, but go on with the others.
+push @Tests,
+   ['open-fail', '-t a missing b',
+    {AUX=>{a=>"a\n"}}, {AUX=>{b=>"b\n"}}, {OUT=>"a\nb\n"}, {EXIT=>1},
+    {ERR=>"$prog: missing: No such file or directory\n"}],
+   ['open-fail-r', '-t -r missing a',
+    {AUX=>{a=>"a\n"}}, {OUT=>"a\n"}, {EXIT=>1}],
+   ['open-fail-m', '-t -m -s, a missing b',
+    {AUX=>{a=>"a\n"}}, {AUX=>{b=>"b\n"}}, {OUT=>"a,b\n"}, {EXIT=>1},
+    {ERR=>"$prog: missing: No such file or directory\n"}];
+
 my $save_temps = $ENV{DEBUG};
 my $verbose = $ENV{VERBOSE};
 
