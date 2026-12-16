@@ -188,4 +188,13 @@ compare /dev/null out || fail=1
 echo "realpath: missing/dir/.: $ENOENT" > exp || framework_failure_
 compare exp err || fail=1
 
+# The last of repeated --relative-to or --relative-base options wins.
+mkdir rel1 rel2 && touch rel1/f || framework_failure_
+echo ../rel1/f > exp || framework_failure_
+realpath --relative-to=rel1 --relative-to=rel2 rel1/f > out || fail=1
+compare exp out || fail=1
+realpath --relative-to=rel2 --relative-base=rel2 --relative-base=. \
+  rel1/f > out || fail=1
+compare exp out || fail=1
+
 Exit $fail
