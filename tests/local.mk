@@ -919,6 +919,7 @@ all_tests =					\
   tests/touch/obsolescent.sh			\
   tests/touch/read-only.sh			\
   tests/touch/relative.sh			\
+  tests/touch/repeated-options.sh		\
   tests/touch/trailing-slash.sh			\
   $(all_root_tests)
 
