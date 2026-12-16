@@ -428,6 +428,15 @@ my @Tests =
      ['multiple-iso3', "--iso-8601=minutes --iso-8601=hours -d '2026-05-11'",
       {OUT=>"2026-05-11T00+00:00"}],
 
+     # The last of several different output format options wins.
+     ['last-fmt1', "-d \@1 -I -R", {OUT=>"Thu, 01 Jan 1970 00:00:01 +0000"}],
+     ['last-fmt2', "-d \@1 -Iseconds --rfc-3339=ns",
+      {OUT=>"1970-01-01 00:00:01.000000000+00:00"}],
+     ['last-fmt3', "-d \@1 -R --rfc-3339=seconds",
+      {OUT=>"1970-01-01 00:00:01+00:00"}],
+     ['last-fmt4', "-d \@1 --rfc-3339=ns --rfc-3339=date",
+      {OUT=>"1970-01-01"}],
+
      # Test that using both a format string and format option fails.
      ['multiple-fmt1', "--iso-8601 -d '2026-05-15' +'%Y'",
       {ERR => "date: multiple output formats specified\n"},
