@@ -41,4 +41,11 @@ grep -F 'Kernel name:' out_std && fail=1
 grep -F 'Node name:' out_std && fail=1
 grep -F 'Kernel release:' out_std && fail=1
 
+# Ensure repeating an option does not change the output
+for opt in -a -A -s --machine -p; do
+  uname $opt > exp || fail=1
+  uname $opt $opt > out || fail=1
+  compare exp out || fail=1
+done
+
 Exit $fail
