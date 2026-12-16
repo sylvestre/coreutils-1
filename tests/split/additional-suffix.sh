@@ -38,6 +38,12 @@ compare exp-1 xaa.txt || fail=1
 compare exp-2 xab.txt || fail=1
 compare exp-3 xac.txt || fail=1
 
+# The last --additional-suffix wins
+rm -f x* || framework_failure_
+split --lines=2 --additional-suffix=.a --additional-suffix=.b in || fail=1
+compare exp-1 xaa.b || fail=1
+test -f xaa.a && fail=1
+
 # Additional suffix must not contain slash
 returns_ 1 split --lines=2 --additional-suffix=a/b in 2>err >out || fail=1
 grep 'contains directory separator' err || fail=1

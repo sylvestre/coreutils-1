@@ -84,6 +84,12 @@ for mode_len in numeric:19 hex:16; do
 done
 test -f x05 && fail=1
 
+# The last -a wins
+rm -f x*
+split -a 3 -a 1 in || fail=1
+test -f xa || fail=1
+test -f xaaa && fail=1
+
 # Ensure that an excessively large suffix length fails gracefully,
 # rather than crashing or hanging.
 rm -f x*

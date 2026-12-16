@@ -44,6 +44,11 @@ done
 split -e -n 10 --filter='xz > $FILE.xz' /dev/null || fail=1
 returns_ 1 stat x?? 2>/dev/null || fail=1
 
+# The last --filter wins
+echo 1 | split --filter='echo first' --filter=cat > out || fail=1
+echo 1 > exp || framework_failure_
+compare exp out || fail=1
+
 # Ensure this invalid combination is flagged
 returns_ 1 split -n 1/2 --filter='true' /dev/null 2>&1 || fail=1
 
